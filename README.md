@@ -1,17 +1,42 @@
-# CrossSeg3D project page
+# CrossSeg3D
 
-本目录是完整的静态网站。解压后可直接打开 `index.html` 预览。
+**Segment 3D Instances Online across Embodiments via Nonlinear Spatiotemporal State Estimation**  
+AAAI Conference on Artificial Intelligence (AAAI 2027)
 
-## 发布到 GitHub Pages
+Enze Zhu<sup>*</sup>, Kan Wei<sup>*</sup>, Yongkang Zou<sup>*</sup>, Xuyang Li, Luxiao Xu, Yunfeng Wan, Kaibo Yang, Zhan Chen, Xiaoxuan Liu<sup>†</sup>, and Lei Wang
 
-将解压后的文件放到 `EnzeZhu2001/CrossSeg3D` 仓库的发布分支根目录。保留 `assets/` 目录结构。在仓库的 **Settings → Pages** 中选择 **Deploy from a branch**、相应分支及 **/ (root)**。若使用上述仓库名，默认项目地址为 `https://enzezhu2001.github.io/CrossSeg3D/`。
+<sup>*</sup> Equal contribution · <sup>†</sup> Corresponding author
 
-## 补充链接和署名
+**[Project page](https://enzezhu2001.github.io/CrossSeg3D-Page/)** · arXiv (forthcoming) · Code (forthcoming)
 
-在 `project.js` 中填写 `arxiv` 和 `code` 的完整 HTTPS 地址。每个字段对应一个按钮，填写后按钮自动启用，留空时保持灰色。
+## Overview
 
-作者名单和链接位于 `index.html` 的 `authors` 区域。Enze Zhu 的署名指向 Google Scholar。Yongkang Zou 暂保留纯文字署名。
+CrossSeg3D is a unified framework for online 3D instance segmentation across aerial, ground-level, and indoor platforms. It formulates instance evolution as nonlinear spatiotemporal state estimation and maintains a 3D instance memory as RGB-D frames arrive. The **Spatial Measurement Calibrator** maps observations at different sensing scales into a common query space. Conditioned on these calibrated measurements, the **Temporal State Predictor** predicts how memory states evolve before association, helping the model match moving objects across frames.
 
-## 内容和图片
+![CrossSeg3D architecture showing spatial measurement calibration, temporal state prediction, confidence-gated association, and recurrent memory updates](assets/overview.webp)
 
-`benchmarks.js` 包含定稿表 1 与表 2 的逐场景训练与统一训练结果。首页的原始场景和实例输出取自论文定性比较图。方法图、消融图、机制分析图和定性比较图都保存在 `assets/` 中。页面字体随包提供，使用时无需联网获取页面资源。
+## Results
+
+Under scenario-specific training, CrossSeg3D achieves the following 3D mask average precision on the three benchmarks.
+
+| Benchmark | Embodiment | AP at 0.25 IoU (%) | AP at 0.50 IoU (%) |
+| --- | --- | ---: | ---: |
+| ClaraVid | Aerial | 33.6 | 12.7 |
+| SHIFT | Ground-level | 34.4 | 17.0 |
+| ScanNet | Indoor | 77.8 | 61.8 |
+
+The project page also reports results under unified cross-embodiment training, where the spatial stage is trained jointly on all three datasets and the temporal stage is fine-tuned for each scenario. [Explore the comparisons](https://enzezhu2001.github.io/CrossSeg3D-Page/#results).
+
+## Citation
+
+```bibtex
+@inproceedings{zhu2027crossseg3d,
+  title     = {{CrossSeg3D}: Segment {3D} Instances Online across Embodiments
+               via Nonlinear Spatiotemporal State Estimation},
+  author    = {Zhu, Enze and Wei, Kan and Zou, Yongkang and Li, Xuyang
+               and Xu, Luxiao and Wan, Yunfeng and Yang, Kaibo and Chen, Zhan
+               and Liu, Xiaoxuan and Wang, Lei},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
+```
