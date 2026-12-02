@@ -3,7 +3,7 @@
 
 👨‍🎓Enze Zhu, Kan Wei, Yongkang Zou, Xuyang Li, Luxiao Xu, Yunfeng Wan, Kaibo Yang, Zhan Chen, Xiaoxuan Liu, and Lei Wang
 
-📑[Visit the Project Page](https://enzezhu2001.github.io/CrossSeg3D-Page/)
+📑[Visit the Project Page](https://enzezhu2001.github.io/CrossSeg3D)
 
 ## 👀Overview
 
