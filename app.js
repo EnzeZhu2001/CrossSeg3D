@@ -31,60 +31,6 @@ for (const button of document.querySelectorAll("[data-resource]")) {
   button.replaceWith(link);
 }
 
-const protocolSelect = document.getElementById("protocol");
-const table = document.getElementById("scores");
-const benchButtons = document.querySelectorAll("[data-bench]");
-const datasetLabels = Object.values(sceneNames);
-let datasetIndex = 0;
-
-function renderBenchmarks() {
-  const unified = protocolSelect.value === "unified";
-  const rows = Object.entries(benchmarks[protocolSelect.value]);
-  const columns = unified
-    ? ["AP<sub>25</sub> (%)", "Ret<sub>25</sub> (%)", "AP<sub>50</sub> (%)", "Ret<sub>50</sub> (%)"]
-    : ["AP<sub>25</sub> (%)", "AP<sub>50</sub> (%)", "FPS"];
-  const maxScores = columns.map((_, i) => Math.max(...rows.map(([, values]) => values[datasetIndex][i])));
-  table.caption.textContent = datasetLabels[datasetIndex] + ", " + protocolSelect.selectedOptions[0].textContent;
-  table.tHead.innerHTML = "<tr><th scope='col'>Method</th>" + columns.map(col => "<th scope='col'>" + col + "</th>").join("") + "</tr>";
-  const body = document.createElement("tbody");
-  for (const [method, values] of rows) {
-    const row = body.insertRow();
-    row.classList.toggle("ours", method === "CrossSeg3D");
-    const name = document.createElement("th");
-    name.scope = "row";
-    name.textContent = method;
-    row.append(name);
-    values[datasetIndex].forEach((value, i) => {
-      const cell = row.insertCell();
-      const number = value.toFixed(1);
-      if (value === maxScores[i]) {
-        const strong = document.createElement("strong");
-        strong.textContent = number;
-        cell.append(strong);
-      } else {
-        cell.textContent = number;
-      }
-    });
-  }
-  table.tBodies[0].replaceWith(body);
-  document.getElementById("bench-note").textContent = unified
-    ? "The spatial stage is trained jointly on all three datasets. The temporal stage is then fine-tuned separately for each scenario."
-    : "Scenario-specific models are trained separately for each dataset. Inference speed is measured on one RTX 4090.";
-  document.getElementById("metrics").textContent = unified
-    ? "Ret is unified AP divided by scenario-specific AP, expressed as a percentage at each 3D mask IoU threshold. Higher is better."
-    : "AP is evaluated at 3D mask IoU thresholds of 0.25 and 0.50. Higher is better for all metrics.";
-  for (const button of benchButtons) {
-    button.setAttribute("aria-pressed", String(Number(button.dataset.bench) === datasetIndex));
-  }
-}
-for (const button of benchButtons) {
-  button.addEventListener("click", () => {
-    datasetIndex = Number(button.dataset.bench);
-    renderBenchmarks();
-  });
-}
-protocolSelect.addEventListener("change", renderBenchmarks);
-
 const dialog = document.getElementById("lightbox");
 for (const opener of document.querySelectorAll(".zoom")) {
   opener.addEventListener("click", event => {

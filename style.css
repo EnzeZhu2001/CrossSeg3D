@@ -13,7 +13,7 @@ button:disabled{cursor:default}
 .skip:focus{position:fixed;z-index:20;top:.5rem;left:.5rem;padding:.5rem;background:white}
 .icon{width:1.12em;height:1.12em;flex:none}
 .site-head{position:sticky;top:0;z-index:8;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-.topbar,.brand,.topbar nav,.resources,.credits,.venue,.resource,.viewer-top,.viewer-top span,.scene-tabs,.scene-tabs button,.citation-head,.copy,.bench-header,.dataset-tabs,.select-wrap,.details summary,footer .frame{display:flex;align-items:center}
+.topbar,.brand,.topbar nav,.resources,.credits,.venue,.resource,.viewer-top,.viewer-top span,.scene-tabs,.scene-tabs button,.citation-head,.copy,.bench-header,.dataset-tabs,.select-wrap,.details .analysis-title,footer .frame{display:flex;align-items:center}
 .topbar{justify-content:space-between;min-height:4.25rem;gap:1.25rem}
 .brand{gap:.53rem;font-size:1.08rem;font-weight:740;letter-spacing:-.045em}
 .brand img{width:1.75rem;height:1.75rem}
@@ -27,7 +27,9 @@ button:disabled{cursor:default}
 h1,h2,h3,p,figure{margin:0}
 h1{font-size:inherit}
 .display{display:block;letter-spacing:-.08em;font-size:clamp(3.45rem,5.9vw,6rem);font-weight:720;line-height:1.03;white-space:nowrap;padding-bottom:.11em}
-.display>span:first-child{color:var(--blue)}
+.display>.title-cross{color:#FFC72C}
+.display>.title-seg{color:#000}
+.display>.title-3d{color:#1D428A}
 .subtitle{display:block;font-size:clamp(1.48rem,2.15vw,2.11rem);line-height:1.22;letter-spacing:-.043em;font-weight:490;text-wrap:pretty}
 .authors{margin-top:1.38rem;font-size:1rem;line-height:1.94}
 .author{display:inline-block;white-space:nowrap;margin-right:.45rem}
@@ -89,9 +91,7 @@ h3{font-size:clamp(1.2rem,1.65vw,1.55rem);line-height:1.28;font-weight:610;lette
 .modules h3{margin:.4rem 0 .55rem}
 .modules p{color:var(--muted);line-height:1.65;max-width:58ch}
 .details{border-block:1px solid var(--line)}
-.details summary{min-height:3.5rem;justify-content:space-between;gap:1rem;cursor:pointer;font-weight:550;list-style:none}
-.details summary::-webkit-details-marker{display:none}
-.details[open] summary .icon{transform:rotate(180deg)}
+.details .analysis-title{min-height:3.5rem;padding-block:.85rem;font-size:1rem;font-weight:550;line-height:1.55;letter-spacing:normal}
 .detail-figures{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:1rem 0 1.5rem}
 .bench-header{flex-wrap:wrap;gap:1rem;justify-content:space-between}
 .dataset-tabs{border-radius:8px;background:#e7ecf3;padding:4px;gap:3px}
