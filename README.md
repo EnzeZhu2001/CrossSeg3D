@@ -35,7 +35,7 @@ Under scenario-specific training, CrossSeg3D achieves the following 3D mask aver
 ## ❤Citation
 
 ```bibtex
-@article{zhu2026crossseg3dsegment3dinstances,
+@article{zhu2026crossseg3d,
   title={{CrossSeg3D}: Segment {3D} Instances Online across Embodiments via Nonlinear Spatiotemporal State Estimation},
   author={Zhu, Enze and Wei, Kan and Zou, Yongkang and Li, Xuyang and Xu, Luxiao and Wan, Yunfeng and Yang, Kaibo and Chen, Zhan and Liu, Xiaoxuan and Wang, Lei},
   journal={arXiv preprint arXiv:2612.10305},
