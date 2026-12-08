@@ -1,9 +1,20 @@
-# CrossSeg3D: Segment 3D Instances Online across Embodiments via Nonlinear Spatiotemporal State Estimation
+<h1>
+  <img src="assets/mark.svg" width="36" height="36" alt="CrossSeg3D logo">
+  CrossSeg3D: Segment 3D Instances Online across Embodiments via Nonlinear Spatiotemporal State Estimation
+</h1>
+
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.10305">
+    <img src="https://img.shields.io/badge/arXiv-2612.10305-B31B1B.svg" alt="arXiv: 2612.10305">
+  </a>
+  <a href="https://enzezhu2001.github.io/CrossSeg3D/">
+    <img src="https://img.shields.io/badge/Project%20Page-CrossSeg3D-FFC72C.svg" alt="Project Page">
+  </a>
+</p>
+
 🎉Accepted by the 41st AAAI Conference on Artificial Intelligence (AAAI 2027)
 
 👨‍🎓Enze Zhu, Kan Wei, Yongkang Zou, Xuyang Li, Luxiao Xu, Yunfeng Wan, Kaibo Yang, Zhan Chen, Xiaoxuan Liu, and Lei Wang
-
-📑[Visit the Project Page](https://enzezhu2001.github.io/CrossSeg3D)
 
 ## 👀Overview
 
@@ -24,13 +35,10 @@ Under scenario-specific training, CrossSeg3D achieves the following 3D mask aver
 ## ❤Citation
 
 ```bibtex
-@inproceedings{zhu2027crossseg3d,
-  title     = {{CrossSeg3D}: Segment {3D} Instances Online across Embodiments
-               via Nonlinear Spatiotemporal State Estimation},
-  author    = {Zhu, Enze and Wei, Kan and Zou, Yongkang and Li, Xuyang
-               and Xu, Luxiao and Wan, Yunfeng and Yang, Kaibo and Chen, Zhan
-               and Liu, Xiaoxuan and Wang, Lei},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
+@article{zhu2026crossseg3dsegment3dinstances,
+  title={{CrossSeg3D}: Segment {3D} Instances Online across Embodiments via Nonlinear Spatiotemporal State Estimation},
+  author={Zhu, Enze and Wei, Kan and Zou, Yongkang and Li, Xuyang and Xu, Luxiao and Wan, Yunfeng and Yang, Kaibo and Chen, Zhan and Liu, Xiaoxuan and Wang, Lei},
+  journal={arXiv preprint arXiv:2612.10305},
+  year={2026}
 }
 ```
